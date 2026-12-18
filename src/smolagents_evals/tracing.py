@@ -1,4 +1,5 @@
 from deepeval.test_case import ToolCall
+from smolagents.agents import RunResult
 from smolagents.memory import ActionStep
 
 
@@ -11,3 +12,18 @@ def extract_tool_calls(agent) -> list[ToolCall]:
                 if tc.name != "final_answer":
                     calls.append(ToolCall(name=tc.name, input_parameters=tc.arguments))
     return calls
+
+
+def extract_action_trace(run_result: RunResult) -> list[dict]:
+    """Collect the tool calls, observations and errors from each action step."""
+    return [
+        {
+            "step_number": step["step_number"],
+            "tool_calls": step["tool_calls"],
+            "observations": step["observations"],
+            "error": step["error"],
+        }
+        for step in run_result.steps
+        # Only action steps record tool calls; task and planning steps do not.
+        if "tool_calls" in step
+    ]
