@@ -48,7 +48,7 @@ agent = ToolCallingAgent(
 run_id = uuid4().hex
 
 # Prepare the directory for execution evidence.
-output_dir = Path(__file__).resolve().parent / "logs" / "evaluations"
+output_dir = Path(__file__).resolve().parents[1] / "logs" / "evaluations"
 output_dir.mkdir(parents=True, exist_ok=True)
 
 # Execute the agent and retain the complete execution result.

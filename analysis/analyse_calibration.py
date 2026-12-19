@@ -266,7 +266,7 @@ fig.tight_layout()
 plt.show()
 
 # Create a directory for generated evaluation reports.
-report_dir = Path(__file__).resolve().parent / "reports"
+report_dir = Path(__file__).resolve().parents[1] / "reports"
 report_dir.mkdir(parents=True, exist_ok=True)
 
 # Export the calibration comparison for quality reporting.
